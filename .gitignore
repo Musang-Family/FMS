@@ -33,9 +33,25 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# secrets / credentials — NEVER commit
+# Google service-account (IAM) key read at runtime by server/actions/sheets.ts
+linov-ai-*.json
+*-service-account*.json
+*.serviceaccount.json
+*credentials*.json
+gcp-key*.json
+*.key
+*.pem
+
 # vercel
 .vercel
+
+# runtime user uploads (not source code; may contain private documents)
+/public/uploads/*
+!/public/uploads/.gitkeep
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma

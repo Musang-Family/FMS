@@ -1,0 +1,342 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Enums
+enum Role {
+  ADMIN
+  OFFICER
+}
+
+enum MaterialType {
+  SCIENCE
+  MATH
+  ENGLISH
+  SELF_CARE
+  OTHER
+}
+
+enum MaterialStatus {
+  READY_TO_USE
+  ON_PROGRESS
+}
+
+enum VolunteerStatus {
+  ACTIVE
+  ON_LEAVE
+  INACTIVE
+}
+
+enum ActivityStatus {
+  DRAFT
+  SCHEDULED
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+enum InventoryType {
+  WORKSHOP_EVENT
+  WORKSHOP_REGULAR
+  ATK
+}
+
+enum BuyWay {
+  ONLINE
+  OFFLINE
+}
+
+enum TransactionType {
+  INCREASE
+  DECREASE
+}
+
+enum BudgetType {
+  REGULAR
+  WEEKEND
+}
+
+enum ReceiptType {
+  DIGITAL
+  PAPER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum ReminderStatus {
+  OPEN
+  QUEUED
+  DONE
+}
+
+enum BudgetStatus {
+  DRAFT
+  DONE
+}
+
+model User {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  name       String?
+  role       Role      @default(OFFICER)
+  tasks      Task[]
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  @@map("users")
+}
+
+model Location {
+  id               String            @id @default(cuid())
+  name             String            @unique
+  maps_url         String?
+  children_min     Int?
+  children_max     Int?
+  activities       Activity[]
+  material_history MaterialHistory[]
+  budget_details   BudgetDetail[]
+  created_at       DateTime          @default(now())
+  updated_at       DateTime          @updatedAt
+  deleted_at       DateTime?
+
+  @@map("locations")
+}
+
+model Material {
+  id                 String              @id @default(cuid())
+  name               String              @unique
+  type               MaterialType
+  status             MaterialStatus
+  material_link      String?
+  material_volunteer MaterialVolunteer[]
+  material_needs     MaterialNeeds[]
+  material_history   MaterialHistory[]
+  activities         Activity[]
+  created_at         DateTime            @default(now())
+  updated_at         DateTime            @updatedAt
+  deleted_at         DateTime?
+
+  @@map("materials")
+}
+
+model MaterialVolunteer {
+  id           String    @id @default(cuid())
+  material_id  String
+  material     Material  @relation(fields: [material_id], references: [id])
+  volunteer_id String
+  volunteer    Volunteer @relation(fields: [volunteer_id], references: [id])
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  deleted_at   DateTime?
+
+  @@map("material_volunteers")
+}
+
+model MaterialNeeds {
+  id           String    @id @default(cuid())
+  material_id  String
+  material     Material  @relation(fields: [material_id], references: [id])
+  inventory_id String
+  inventory    Inventory @relation(fields: [inventory_id], references: [id])
+  quantity     Int
+  type         String // PER_PERSON | PER_GROUP (using string as per ERD but could be enum)
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  deleted_at   DateTime?
+
+  @@map("material_needs")
+}
+
+model MaterialHistory {
+  id          String    @id @default(cuid())
+  material_id String
+  material    Material  @relation(fields: [material_id], references: [id])
+  activity_id String
+  activity    Activity  @relation(fields: [activity_id], references: [id])
+  location_id String
+  location    Location  @relation(fields: [location_id], references: [id])
+  date        DateTime
+  notes       String?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  deleted_at  DateTime?
+
+  @@map("material_histories")
+}
+
+model Volunteer {
+  id                 String              @id @default(cuid())
+  name               String
+  role               String?
+  status             VolunteerStatus     @default(ACTIVE)
+  last_active        DateTime?
+  attendance         Int? // 0..100
+  material_volunteer MaterialVolunteer[]
+  activity_volunteer ActivityVolunteer[]
+  created_at         DateTime            @default(now())
+  updated_at         DateTime            @updatedAt
+  deleted_at         DateTime?
+
+  @@map("volunteers")
+}
+
+model Activity {
+  id                 String              @id @default(cuid())
+  title              String
+  date               DateTime
+  status             ActivityStatus      @default(DRAFT)
+  location_id        String
+  location           Location            @relation(fields: [location_id], references: [id])
+  material_id        String
+  material           Material            @relation(fields: [material_id], references: [id])
+  notes              String?
+  material_history   MaterialHistory[]
+  activity_volunteer ActivityVolunteer[]
+  created_at         DateTime            @default(now())
+  updated_at         DateTime            @updatedAt
+  deleted_at         DateTime?
+
+  @@map("activities")
+}
+
+model ActivityVolunteer {
+  id           String    @id @default(cuid())
+  activity_id  String
+  activity     Activity  @relation(fields: [activity_id], references: [id])
+  volunteer_id String
+  volunteer    Volunteer @relation(fields: [volunteer_id], references: [id])
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  deleted_at   DateTime?
+
+  @@map("activity_volunteers")
+}
+
+model Inventory {
+  id                 String                 @id @default(cuid())
+  name               String
+  type               InventoryType
+  reminder_threshold Int?
+  buy_way            BuyWay?
+  link               String?
+  location           String?
+  current_quantity   Int                    @default(0)
+  material_needs     MaterialNeeds[]
+  transactions       InventoryTransaction[]
+  created_at         DateTime               @default(now())
+  updated_at         DateTime               @updatedAt
+  deleted_at         DateTime?
+
+  @@map("inventories")
+}
+
+model InventoryTransaction {
+  id           String          @id @default(cuid())
+  inventory_id String
+  inventory    Inventory       @relation(fields: [inventory_id], references: [id])
+  date         DateTime        @default(now())
+  type         TransactionType
+  quantity     Int
+  balance_after Int
+  created_at   DateTime        @default(now())
+  updated_at   DateTime        @updatedAt
+  deleted_at   DateTime?
+
+  @@map("inventory_transactions")
+}
+
+model Budget {
+  id             String         @id @default(cuid())
+  start_date     DateTime
+  end_date       DateTime
+  status         BudgetStatus   @default(DRAFT)
+  total          Int // IDR
+  sheet_id       String?
+  budget_details BudgetDetail[]
+  created_at     DateTime       @default(now())
+  updated_at     DateTime       @updatedAt
+  deleted_at     DateTime?
+
+  @@map("budgets")
+}
+
+model BudgetDetail {
+  id                 String     @id @default(cuid())
+  budget_id          String
+  budget             Budget     @relation(fields: [budget_id], references: [id])
+  type               BudgetType @default(REGULAR)
+  name               String
+  detail             String?
+  quantity           Int
+  per_quantity_price Int?
+  total              Int
+  expenses           Expense[]
+  location_id        String?
+  date               DateTime?
+  location           Location?  @relation(fields: [location_id], references: [id])
+  created_at         DateTime   @default(now())
+  updated_at         DateTime   @updatedAt
+  deleted_at         DateTime?
+
+  @@map("budget_details")
+}
+
+model Expense {
+  id                String        @id @default(cuid())
+  budget_detail_id  String?
+  name              String?
+  budget_detail     BudgetDetail? @relation(fields: [budget_detail_id], references: [id])
+  date              DateTime      @default(now())
+  quantity          Int
+  per_amount_price  Int?
+  total             Int // IDR
+  receipt_type      ReceiptType?
+  receipt           String?
+  note              String?
+  is_child          Boolean       @default(false)
+  created_at        DateTime      @default(now())
+  updated_at        DateTime      @updatedAt
+  deleted_at        DateTime?
+
+  @@map("expenses")
+}
+
+model Task {
+  id         String     @id @default(cuid())
+  title      String
+  owner_id   String
+  owner      User       @relation(fields: [owner_id], references: [id])
+  week       String? // ISO week
+  status     TaskStatus @default(TODO)
+  due_date   DateTime?
+  carry_over Boolean    @default(false)
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+  deleted_at DateTime?
+
+  @@map("tasks")
+}
+
+model Reminder {
+  id         String         @id @default(cuid())
+  title      String
+  frequency  String?
+  channel    String?
+  due_date   DateTime?
+  status     ReminderStatus @default(OPEN)
+  note       String?
+  created_at DateTime       @default(now())
+  updated_at DateTime       @updatedAt
+  deleted_at DateTime?
+
+  @@map("reminders")
+}

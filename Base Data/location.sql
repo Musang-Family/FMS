@@ -1,0 +1,28 @@
+INSERT INTO locations 
+(id, "name", maps_url, children_min, children_max, created_at, updated_at, deleted_at) 
+VALUES
+('cmp13jmuf0001r0ytvm10qmxs', 'Pondok Kasih AGAPE, Cilincing', 'https://maps.google.com', 50, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0002r0ytvm10qmxt', 'Rusunawa, Marunda', 'https://g.co/kgs/9RACdVo', 200, 200, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0003r0ytvm10qmxu', 'Lapak Pemulung, Pondok Aren (Rumah Baca Amalia)', 'https://g.co/kgs/E1CCYrf', 40, 40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0004r0ytvm10qmxv', 'Yayasan Rumah Pagi Bahagia, Ceger', 'https://maps.app.goo.gl/mcd3BGhjcG3a4BDu8', 30, 30, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0005r0ytvm10qmxw', 'Rumah Sinergi Indonesia, Ciputat', 'https://g.co/kgs/bm8sEuH', 35, 35, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0006r0ytvm10qmxx', 'Dompet Dhuafa, Jombang', 'https://maps.app.goo.gl/PjssNp5iaVStW9Mv5', 15, 15, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0007r0ytvm10qmxy', 'Kampung Dao, Ancol', 'https://maps.app.goo.gl/FBPP98nNy8QxUqPQ6', 40, 40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0008r0ytvm10qmxz', 'Panti Asuhan Tangan Kasih, Tangerang', 'https://g.co/kgs/XCA3TMe', 50, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0009r0ytvm10qmy0', 'Yayasan Cahaya Pilar Indonesia, Pondok Aren', 'https://maps.app.goo.gl/WAomw2aTFzEQwQLz5', 20, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0010r0ytvm10qmy1', 'Lapak Pemulung, Lebak Bulus', 'https://maps.app.goo.gl/znykHoSX8x3bq4qy7', 40, 40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0011r0ytvm10qmy2', 'Yayasan Kasih Anak Kanker Indonesia', 'Jl. Percetakan Negara XI No.129 4, Rawasari', 20, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0012r0ytvm10qmy3', 'Rumah Belajar Senen', 'https://g.co/kgs/A5WabNB', 140, 140, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0013r0ytvm10qmy4', 'Rumah Merah Putih (Cilincing)', 'https://maps.app.goo.gl/r26LUVxfPy3env8g6', 70, 70, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0014r0ytvm10qmy5', 'Rumah Penyuluhan Kreatif, Cilandak', 'https://g.co/kgs/L9xG3s5', 45, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0015r0ytvm10qmy6', 'Rumah Pemulihan Kasih Anugerah, Jakarta Barat', 'https://g.co/kgs/FwhPHRu', 65, 65, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0016r0ytvm10qmy7', 'Kampung Bangka', '6° 15'' 15.2129" S 106° 49'' 23.713" E', 50, 80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0017r0ytvm10qmy8', 'Taman Baru Utara, Jakasampurna', 'https://maps.app.goo.gl/CzZCXEo9gNZEwamc8', 50, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0018r0ytvm10qmy9', 'Yayasan Onkologi Anak Indonesia', 'Jl. Kemuning No.58, Jatipulo', 10, 10, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0019r0ytvm10qmy0', 'Lapak Pemulung Pondok Pinang', 'https://g.co/kgs/SEuCSXo', 20, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0020r0ytvm10qmyb', 'Lapak Pemulung Pondok Labu, Jakarta Selatan', '', 20, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0021r0ytvm10qmyc', 'Lapak Pemulung Danau Bungur, Tangerang Selatan', '', 20, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0022r0ytvm10qmyd', 'Lapak Pemulung Cengkareng, Jakarta Barat', '6° 7'' 47.7019" S 106° 43'' 6.6565" E', 20, 30, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0023r0ytvm10qmye', 'Lapak Cipadu, Tangerang Selatan', 'https://maps.app.goo.gl/jYKxf8aeN9M2NbJbA', 10, 30, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0024r0ytvm10qmyf', 'Lapak PLN, Tangerang Selatan', 'https://maps.app.goo.gl/1c932moFGVC4527i6', 30, 35, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL),
+('cmp13jmuf0025r0ytvm10qmyg', 'Kampung Tengah, Kramat Jati', '6° 17'' 45.3858" S 106° 51'' 58.9003" E', 50, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL);

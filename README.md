@@ -29,8 +29,43 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Reminder Scheduler
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project uses a dedicated `node-cron` worker for reminder scheduling.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `worker/reminders.ts` runs `processDueReminders()` on a schedule.
+- It promotes due reminders from `OPEN` to `QUEUED`.
+- It sends `QUEUED` reminders with channel `Telegram` through the Telegram Bot API, then marks them `DONE`.
+- It also provides `/api/telegram/test` for immediate Telegram delivery tests from the UI.
+- `/api/cron/reminders` remains available as a manual fallback trigger.
+- The worker schedule comes from `REMINDER_CRON_SCHEDULE`, defaulting to `*/15 * * * *`.
+- `CRON_SECRET` protects the fallback endpoint outside local development.
+- `TELEGRAM_BOT_TOKEN` and a default `TELEGRAM_CHAT_ID` are required for Telegram delivery.
+
+If a specific reminder should go to a different Telegram destination, add `chat_id:<value>` inside the reminder note.
+
+### Local development
+
+Run both the Next.js app and reminder worker:
+
+```bash
+npm run dev
+```
+
+Or run them separately:
+
+```bash
+npm run dev:web
+npm run worker:reminders
+```
+
+### VPS deployment
+
+Run exactly one web process and one reminder worker process.
+
+```bash
+npm run start
+npm run worker:reminders
+```
+
+Use `pm2`, `systemd`, or Docker to keep the worker alive. Do not run multiple reminder worker instances unless you add a locking or queue layer first.
