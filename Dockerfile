@@ -41,11 +41,14 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.
 COPY --from=builder --chown=nextjs:nodejs /app/worker ./worker
 COPY --from=builder --chown=nextjs:nodejs /app/lib ./lib
 COPY --from=builder --chown=nextjs:nodejs /app/server ./server
-COPY --from=builder --chown=nextjs:nodejs /app/tsconfig.json ./tsconfig.json
 
-# Google service-account key read at runtime by server/actions/sheets.ts
-# (path.join(process.cwd(), "linov-ai-5d4daf0d6ab6.json"))
-COPY --from=builder --chown=nextjs:nodejs /app/linov-ai-5d4daf0d6ab6.json ./linov-ai-5d4daf0d6ab6.json
+# tsconfig.json is always present. The Google service-account key is read at
+# runtime by server/actions/sheets.ts (path.join(process.cwd(),
+# "linov-ai-5d4daf0d6ab6.json")) but is gitignored and therefore absent on
+# fresh clones. Matching it with a glob ("...jso[n]") copies it when present
+# and skips it when absent, so the image builds either way. When the key is
+# missing, only the Google Sheets/Drive export degrades (handled gracefully).
+COPY --from=builder --chown=nextjs:nodejs /app/tsconfig.json /app/linov-ai-5d4daf0d6ab6.jso[n] ./
 
 USER nextjs
 

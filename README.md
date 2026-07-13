@@ -29,6 +29,31 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Run with Docker
+
+The repo ships a `docker-compose.yml` that builds the app and runs three
+services: `db` (PostgreSQL), `web` (Next.js, on port 3000), and `worker`
+(the reminder scheduler).
+
+```bash
+# optional: configure Google Sheets / Telegram integrations
+cp .env.example .env   # then fill in the values
+
+docker compose up --build
+```
+
+Then open [http://localhost:3000](http://localhost:3000). Postgres is exposed
+on host port `5433`. Database migrations run automatically on `web` startup
+(`prisma migrate deploy`).
+
+Notes:
+
+- `.env` is optional — the core app runs without it. It is only needed for the
+  Google Sheets/Drive and Telegram features.
+- The Google service-account key (`linov-ai-5d4daf0d6ab6.json`) is **not** in
+  this repo (it is a secret). Place your own key file at the project root to
+  enable the Sheets/Drive export; without it, that feature degrades gracefully.
+
 ## Reminder Scheduler
 
 This project uses a dedicated `node-cron` worker for reminder scheduling.

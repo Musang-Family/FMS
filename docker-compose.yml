@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fms-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+      - POSTGRES_DB=fms
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d fms"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fms-web
+    ports:
+      - "3000:3000"
+    # Optional: copy .env.example to .env for Google Sheets / Telegram config.
+    # Missing .env is fine — core app runs on the vars set below.
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      - DATABASE_URL=postgresql://admin:admin123@db:5432/fms
+      - PORT=3000
+    command: sh -c "npx prisma migrate deploy && npm run start"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fms-worker
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      - DATABASE_URL=postgresql://admin:admin123@db:5432/fms
+    command: npm run worker:reminders
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
