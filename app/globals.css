@@ -730,11 +730,12 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  /* Hide the desktop sidebar on mobile (the BottomNav takes over). This lives
+     in the same unlayered `.sidebar` selector so it reliably overrides the
+     base `.sidebar { display: flex }` — Tailwind's layered `.hidden` utility
+     in the layout cannot, which is why the sidebar was still showing. */
   .sidebar {
-    position: static;
-    height: auto;
-    border-right: 0;
-    border-bottom: 1px solid rgba(214, 222, 234, 0.9);
+    display: none;
   }
 }
 
