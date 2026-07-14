@@ -26,7 +26,7 @@ export default async function DashboardLayout({
       </main>
 
       {/* Mobile Bottom Nav */}
-      <BottomNav />
+      <BottomNav role={role} />
     </div>
   );
 }
