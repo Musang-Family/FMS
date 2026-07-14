@@ -40,7 +40,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://admin:admin123@db:5432/fms
       - PORT=3000
-    command: sh -c "npx prisma migrate deploy && npm run start"
+    command: sh -c "npx prisma migrate deploy && npx tsx prisma/ensure-admin.ts && npm run start"
     depends_on:
       db:
         condition: service_healthy

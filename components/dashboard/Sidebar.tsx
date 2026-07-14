@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import {
   Calendar,
@@ -14,6 +15,7 @@ import {
   LayoutDashboard,
   LogOut,
   MapPin,
+  UserCog,
 } from "lucide-react";
 
 const menuItems = [
@@ -28,8 +30,14 @@ const menuItems = [
   { name: "Tasks", href: "/tasks", icon: CheckSquare },
 ];
 
-export default function Sidebar() {
+// Admin-only menu items.
+const adminItems = [
+  { name: "User Management", href: "/users", icon: UserCog },
+];
+
+export default function Sidebar({ role }: { role?: string }) {
   const pathname = usePathname();
+  const items = role === "ADMIN" ? [...menuItems, ...adminItems] : menuItems;
 
   return (
     <>
@@ -42,7 +50,7 @@ export default function Sidebar() {
       </div>
 
       <nav>
-        {menuItems.map((item) => {
+        {items.map((item) => {
           const isActive = pathname === item.href;
           return (
             <Link
@@ -60,7 +68,10 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer mt-auto">
-        <button className="flex items-center space-x-3 text-slate-500 hover:text-bad transition-colors w-full px-3 py-2">
+        <button
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="flex items-center space-x-3 text-slate-500 hover:text-bad transition-colors w-full px-3 py-2"
+        >
           <LogOut size={18} />
           <span className="font-medium text-sm">Keluar</span>
         </button>
