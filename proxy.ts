@@ -12,6 +12,6 @@ export const config = {
   // Protect everything except NextAuth's own endpoints, the cron fallback
   // (guarded by CRON_SECRET), and static assets.
   matcher: [
-    "/((?!login|api/auth|api/cron|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
+    "/((?!login|api/auth|api/cron|api/version|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
   ],
 };
