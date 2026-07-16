@@ -12,7 +12,23 @@
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
-  
+
+  /* Brand base color = #580E8B. The app's accent is expressed through
+     Tailwind `blue-*` utilities (~300 usages), so we remap the whole blue
+     ramp to a purple scale anchored on #580E8B at 500. Change the base here. */
+  --color-blue-50: #f7f1fb;
+  --color-blue-100: #eee0f8;
+  --color-blue-200: #dfc2f2;
+  --color-blue-300: #ca96ee;
+  --color-blue-400: #9f37e6;
+  --color-blue-500: #580e8b;
+  --color-blue-600: #4b0b77;
+  --color-blue-700: #3c0860;
+  --color-blue-800: #2f064b;
+  --color-blue-900: #230439;
+  --color-blue-950: #180226;
+
+
   --font-sans: var(--font-body);
   --font-display: var(--font-title);
   
@@ -32,8 +48,8 @@
   --text: #152033;
   --muted: #60708a;
   --line: #d6deea;
-  --primary: #2046aa;
-  --primary-soft: #dbe5ff;
+  --primary: #580e8b;
+  --primary-soft: #eee0f8;
   --accent: #b85b1f;
   --accent-soft: #ffe3d4;
   --good: #157347;
@@ -60,7 +76,7 @@ body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at top left, rgba(32, 70, 170, 0.16), transparent 32%),
+    radial-gradient(circle at top left, rgba(88, 14, 139, 0.16), transparent 32%),
     radial-gradient(circle at bottom right, rgba(184, 91, 31, 0.12), transparent 26%),
     var(--bg);
   color: var(--text);
@@ -120,7 +136,7 @@ button {
   width: 52px;
   height: 52px;
   border-radius: 18px;
-  background: linear-gradient(135deg, var(--primary), #4d6fd8);
+  background: linear-gradient(135deg, var(--primary), #9f37e6);
   color: white;
   display: grid;
   place-items: center;
@@ -187,7 +203,7 @@ button {
   margin-top: 24px;
   padding: 18px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(32, 70, 170, 0.08), rgba(184, 91, 31, 0.08));
+  background: linear-gradient(180deg, rgba(88, 14, 139, 0.08), rgba(184, 91, 31, 0.08));
 }
 
 .main {
@@ -257,7 +273,7 @@ button {
   inset: auto -10% -60% auto;
   width: 130px;
   height: 130px;
-  background: radial-gradient(circle, rgba(32, 70, 170, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(88, 14, 139, 0.12), transparent 70%);
 }
 
 .metric-label {
@@ -366,7 +382,7 @@ button {
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, var(--primary), #4f6fda);
+  background: linear-gradient(135deg, var(--primary), #9f37e6);
   color: white;
 }
 
@@ -541,7 +557,7 @@ textarea {
   min-height: 130px;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(32, 70, 170, 0.04), rgba(255, 255, 255, 0.8));
+  background: linear-gradient(180deg, rgba(88, 14, 139, 0.04), rgba(255, 255, 255, 0.8));
   padding: 12px;
   display: grid;
   gap: 10px;
@@ -606,8 +622,8 @@ textarea {
   gap: 18px;
   padding: 26px;
   background:
-    linear-gradient(135deg, rgba(32, 70, 170, 0.95), rgba(79, 111, 218, 0.88)),
-    #2046aa;
+    linear-gradient(135deg, rgba(88, 14, 139, 0.95), rgba(124, 42, 208, 0.88)),
+    #580e8b;
   color: white;
 }
 
