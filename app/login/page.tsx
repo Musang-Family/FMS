@@ -47,7 +47,7 @@ function LoginForm() {
         justifyContent: "center",
         padding: "24px",
         background:
-          "radial-gradient(1200px 600px at 50% -10%, rgba(77,111,216,0.12), transparent), #f8fafc",
+          "radial-gradient(1200px 600px at 50% -10%, rgba(159,55,230,0.12), transparent), #f8fafc",
       }}
     >
       <div
