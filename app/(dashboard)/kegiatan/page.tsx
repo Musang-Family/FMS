@@ -560,17 +560,17 @@ export default function KegiatanPage() {
           <p className="text-slate-400 font-medium">Memuat jadwal kegiatan...</p>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden p-6 space-y-6">
-          
+        <div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden p-3 sm:p-6 space-y-4 sm:space-y-6">
+
           {/* Calendar Month Selector */}
-          <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100 text-left">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-100 text-left">
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-slate-800 capitalize">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 capitalize">
                 {format(currentMonth, "MMMM yyyy", { locale: idLocale })}
               </h3>
-              <p className="text-xs text-slate-400 font-semibold">Tampilan distribusi kegiatan mengajar bulanan</p>
+              <p className="hidden sm:block text-xs text-slate-400 font-semibold">Tampilan distribusi kegiatan mengajar bulanan</p>
             </div>
-            
+
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
@@ -596,22 +596,31 @@ export default function KegiatanPage() {
           </div>
 
           {/* Days of week header */}
-          <div className="grid grid-cols-7 gap-3 text-center border-b border-slate-100 pb-2">
-            {["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"].map((dayName) => (
-              <div key={dayName} className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                {dayName}
+          <div className="grid grid-cols-7 gap-1 sm:gap-3 text-center border-b border-slate-100 pb-2">
+            {[
+              { full: "Senin", short: "Sn" },
+              { full: "Selasa", short: "Sl" },
+              { full: "Rabu", short: "Rb" },
+              { full: "Kamis", short: "Km" },
+              { full: "Jumat", short: "Jm" },
+              { full: "Sabtu", short: "Sb" },
+              { full: "Minggu", short: "Mg" },
+            ].map((dayName) => (
+              <div key={dayName.full} className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide sm:tracking-wider truncate">
+                <span className="sm:hidden">{dayName.short}</span>
+                <span className="hidden sm:inline">{dayName.full}</span>
               </div>
             ))}
           </div>
 
           {/* Grid Calendar Days */}
-          <div className="grid grid-cols-7 gap-3">
+          <div className="grid grid-cols-7 gap-1 sm:gap-3">
             {calendarDays.map((day, dayIdx) => {
               return (
                 <div
                   key={dayIdx}
                   onClick={() => openAddModal(day.date)}
-                  className={`min-h-[140px] rounded-2xl border p-2 flex flex-col justify-between transition-all group/cell relative cursor-pointer ${
+                  className={`min-h-[80px] sm:min-h-[140px] rounded-lg sm:rounded-2xl border p-1 sm:p-2 flex flex-col justify-between transition-all group/cell relative cursor-pointer ${
                     day.isCurrentMonth
                       ? day.isToday
                         ? "border-blue-500 bg-blue-50/10 shadow-sm"
@@ -620,8 +629,8 @@ export default function KegiatanPage() {
                   }`}
                 >
                   {/* Cell Header */}
-                  <div className="flex justify-between items-center mb-1">
-                    <span className={`text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                  <div className="flex justify-between items-center mb-0.5 sm:mb-1">
+                    <span className={`text-[11px] sm:text-xs font-extrabold w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center transition-colors ${
                       day.isToday 
                         ? "bg-blue-600 text-white shadow-sm" 
                         : day.isCurrentMonth 
@@ -638,7 +647,7 @@ export default function KegiatanPage() {
                   </div>
 
                   {/* Activity list inside cell */}
-                  <div className="flex-1 flex flex-col justify-start gap-1 overflow-y-auto max-h-[85px] py-1 select-none">
+                  <div className="flex-1 flex flex-col justify-start gap-0.5 sm:gap-1 overflow-y-auto max-h-[48px] sm:max-h-[85px] py-0.5 sm:py-1 select-none">
                     {day.activities.slice(0, 3).map((act) => {
                       const effectiveStatus = getEffectiveActivityStatus(act.status, act.date);
                       const effectiveStat = getStatusDetails(effectiveStatus);
@@ -650,7 +659,7 @@ export default function KegiatanPage() {
                             e.stopPropagation(); // Prevent opening add modal
                             openDetailModal(act);
                           }}
-                          className={`text-[10px] py-1 px-1.5 rounded-lg font-bold border truncate text-left transition-transform hover:scale-[1.02] ${effectiveStat.pillClass}`}
+                          className={`text-[9px] sm:text-[10px] leading-tight py-0.5 sm:py-1 px-1 sm:px-1.5 rounded-md sm:rounded-lg font-bold border truncate text-left transition-transform hover:scale-[1.02] ${effectiveStat.pillClass}`}
                           title={`${act.title} @ ${act.location?.name || "Lokasi"}`}
                         >
                           {act.title}
