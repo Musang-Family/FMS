@@ -62,7 +62,9 @@ function LoginForm() {
         }}
       >
         <div className="brand" style={{ marginBottom: 24 }}>
-          <div className="brand-badge">SF</div>
+          <div className="brand-badge">
+            <img src="/logo-mark-white.png" alt="FMS" width={30} height={32} />
+          </div>
           <div>
             <h1 style={{ fontSize: 20, fontWeight: 700 }}>SciFun FMS</h1>
             <p className="nav-note text-xs">Foundation Management</p>
