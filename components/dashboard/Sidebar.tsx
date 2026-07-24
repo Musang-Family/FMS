@@ -42,7 +42,9 @@ export default function Sidebar({ role }: { role?: string }) {
   return (
     <>
       <div className="brand">
-        <div className="brand-badge">SF</div>
+        <div className="brand-badge">
+          <img src="/logo-mark-white.png" alt="FMS" width={30} height={32} />
+        </div>
         <div>
           <h1>SciFun FMS</h1>
           <p className="nav-note text-xs">Foundation Management</p>
