@@ -1,8 +1,7 @@
-import { loadEnvConfig } from "@next/env";
+// Env is loaded by Node.js --env-file flag before this module runs.
+// See the worker:reminders script in package.json.
 import cron from "node-cron";
 import { processDueReminders } from "../lib/reminders";
-
-loadEnvConfig(process.cwd());
 
 const schedule = process.env.REMINDER_CRON_SCHEDULE || "*/15 * * * *";
 let isRunning = false;

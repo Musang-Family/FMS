@@ -11,7 +11,7 @@ interface User {
   username: string;
   email: string | null;
   name: string | null;
-  role: "ADMIN" | "OFFICER";
+  role: "ADMIN" | "OFFICER" | "PENGURUS" | "TEACHER";
   created_at: string;
 }
 
@@ -19,7 +19,7 @@ const emptyForm = {
   username: "",
   name: "",
   email: "",
-  role: "OFFICER" as "ADMIN" | "OFFICER",
+  role: "OFFICER" as "ADMIN" | "OFFICER" | "PENGURUS" | "TEACHER",
   password: "",
 };
 
@@ -65,7 +65,7 @@ export default function UserManagement({
       (u) =>
         u.username.toLowerCase().includes(q) ||
         (u.name ?? "").toLowerCase().includes(q) ||
-        (u.email ?? "").toLowerCase().includes(q)
+        (u.email ?? "").toLowerCase().includes(q),
     );
   }, [users, searchQuery]);
 
@@ -248,17 +248,26 @@ export default function UserManagement({
                       <div className="font-semibold text-slate-800">
                         {u.name || u.username}
                         {u.id === currentUserId && (
-                          <span className="ml-2 text-xs text-slate-400">(Anda)</span>
+                          <span className="ml-2 text-xs text-slate-400">
+                            (Anda)
+                          </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-400">@{u.username}</div>
+                      <div className="text-xs text-slate-400">
+                        @{u.username}
+                      </div>
                     </td>
                     <td className="px-3 py-4 text-sm text-slate-600">
                       {u.email || "—"}
                     </td>
                     <td className="px-3 py-4">
                       <Badge
-                        variant={u.role === "ADMIN" ? "secondary" : "success"}
+                        variant={
+                          u.role === "ADMIN" ? "secondary" : 
+                          u.role === "PENGURUS" ? "warning" : 
+                          u.role === "TEACHER" ? "info" : 
+                          "success"
+                        }
                         size="sm"
                       >
                         {u.role}
@@ -332,12 +341,17 @@ export default function UserManagement({
             <select
               value={form.role}
               onChange={(e) =>
-                setForm({ ...form, role: e.target.value as "ADMIN" | "OFFICER" })
+                setForm({
+                  ...form,
+                  role: e.target.value as "ADMIN" | "OFFICER" | "PENGURUS" | "TEACHER",
+                })
               }
               className="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="OFFICER">Officer</option>
               <option value="ADMIN">Admin</option>
+              <option value="PENGURUS">Pengurus</option>
+              <option value="TEACHER">Teacher</option>
             </select>
           </div>
           <div>
@@ -377,7 +391,9 @@ export default function UserManagement({
       >
         <p className="text-slate-600">{alert.message}</p>
         <div className="flex justify-end mt-4">
-          <Button onClick={() => setAlert({ ...alert, isOpen: false })}>OK</Button>
+          <Button onClick={() => setAlert({ ...alert, isOpen: false })}>
+            OK
+          </Button>
         </div>
       </Modal>
     </div>

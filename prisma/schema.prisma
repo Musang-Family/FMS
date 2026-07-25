@@ -10,6 +10,8 @@ generator client {
 enum Role {
   ADMIN
   OFFICER
+  PENGURUS
+  TEACHER
 }
 
 enum MaterialType {

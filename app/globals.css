@@ -108,6 +108,11 @@ button {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   min-height: 100vh;
+  transition: grid-template-columns 0.2s ease-in-out;
+}
+
+.shell.collapsed {
+  grid-template-columns: 80px minmax(0, 1fr);
 }
 
 .sidebar {
@@ -115,14 +120,34 @@ button {
   border-right: 1px solid rgba(214, 222, 234, 0.9);
   background: rgba(248, 250, 252, 0.88);
   backdrop-filter: blur(18px);
-  position: sticky;
-  top: 0;
-  height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   width: 280px;
   flex-shrink: 0;
+  transition: width 0.2s ease-in-out, padding 0.2s ease-in-out;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  padding: 24px 10px;
+}
+
+.sidebar.collapsed .brand {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar.collapsed .sidebar-footer {
+  align-items: center;
+  padding: 12px 8px;
 }
 
 .brand {
@@ -200,7 +225,6 @@ button {
 }
 
 .sidebar-footer {
-  margin-top: 24px;
   padding: 18px;
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, rgba(88, 14, 139, 0.08), rgba(184, 91, 31, 0.08));

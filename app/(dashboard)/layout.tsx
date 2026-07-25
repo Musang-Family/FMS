@@ -1,5 +1,4 @@
-import Sidebar from "@/components/dashboard/Sidebar";
-import BottomNav from "@/components/dashboard/BottomNav";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 import { auth } from "@/lib/auth";
 
 // Wraps all authenticated app pages with the shell. The proxy (middleware)
@@ -11,22 +10,12 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }>) {
   const session = await auth();
-  const role = session?.user?.role;
+  const user = session?.user;
+  const role = user?.role as string | undefined;
 
   return (
-    <div className="shell">
-      {/* Desktop Sidebar */}
-      <aside className="sidebar hidden md:block">
-        <Sidebar role={role} />
-      </aside>
-
-      {/* Main Content */}
-      <main className="main pb-20 md:pb-0">
-        <div className="content">{children}</div>
-      </main>
-
-      {/* Mobile Bottom Nav */}
-      <BottomNav role={role} />
-    </div>
+    <DashboardShell role={role} user={user}>
+      {children}
+    </DashboardShell>
   );
 }

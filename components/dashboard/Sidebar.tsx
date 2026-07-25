@@ -31,51 +31,100 @@ const menuItems = [
 ];
 
 // Admin-only menu items.
-const adminItems = [
-  { name: "User Management", href: "/users", icon: UserCog },
-];
+const adminItems = [{ name: "User Management", href: "/users", icon: UserCog }];
 
-export default function Sidebar({ role }: { role?: string }) {
+export default function Sidebar({
+  role,
+  user,
+  isCollapsed = false,
+}: {
+  role?: string;
+  user?: any;
+  isCollapsed?: boolean;
+}) {
   const pathname = usePathname();
-  const items = role === "ADMIN" ? [...menuItems, ...adminItems] : menuItems;
+  let items = menuItems;
+
+  if (role === "TEACHER") {
+    items = menuItems.filter((item) =>
+      ["Dashboard", "Kegiatan", "Materi"].includes(item.name),
+    );
+  } else if (role === "PENGURUS") {
+    items = menuItems.filter((item) =>
+      ["Dashboard", "Kegiatan", "Materi", "Volunteers", "Location"].includes(
+        item.name,
+      ),
+    );
+  } else if (role === "ADMIN") {
+    items = [...menuItems, ...adminItems];
+  }
 
   return (
     <>
-      <div className="brand">
-        <div className="brand-badge">
-          <img src="/logo-mark-white.png" alt="FMS" width={30} height={32} />
+      {isCollapsed ? (
+        <div className="flex flex-col items-center brand mb-6">
+          <div className="brand-badge">
+            <img src="/logo-mark-white.png" alt="FMS" width={30} height={32} />
+          </div>
         </div>
-        <div>
-          <h1>SciFun FMS</h1>
-          <p className="nav-note text-xs">Foundation Management</p>
+      ) : (
+        <div className="flex items-center gap-3 brand">
+          <div className="brand-badge">
+            <img src="/logo-mark-white.png" alt="FMS" width={30} height={32} />
+          </div>
+          <div>
+            <h1 className="font-bold text-sm tracking-tight leading-none text-slate-800">SciFun FMS</h1>
+            <p className="nav-note text-[10px] text-slate-400 mt-1">Foundation Management</p>
+          </div>
         </div>
-      </div>
+      )}
 
-      <nav>
+      <nav className="flex-1">
         {items.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link
               key={item.name}
               href={item.href}
               className={cn("nav-link", isActive && "active")}
+              title={isCollapsed ? item.name : undefined}
             >
               <div className="nav-icon">
                 <item.icon size={18} />
               </div>
-              <span className="font-medium text-sm">{item.name}</span>
+              {!isCollapsed && <span className="font-medium text-sm">{item.name}</span>}
             </Link>
           );
         })}
       </nav>
 
-      <div className="sidebar-footer mt-auto">
+      <div className="sidebar-footer mt-4 border-t border-slate-100 flex flex-col gap-2 z-10 bg-slate-50/95 backdrop-blur-sm shadow-[0_-10px_20px_rgba(248,250,252,1)]">
+        {user && !isCollapsed && (
+          <div className="px-3 py-2 text-sm text-slate-600">
+            <div className="font-semibold text-slate-800 truncate max-w-[180px]">{user.name}</div>
+            <div className="text-xs text-slate-400 capitalize">
+              {role?.toLowerCase()}
+            </div>
+          </div>
+        )}
+        {user && isCollapsed && (
+          <div className="text-[10px] text-slate-500 font-semibold truncate max-w-full text-center px-1" title={user.name}>
+            {user.name.split(" ")[0]}
+          </div>
+        )}
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="flex items-center space-x-3 text-slate-500 hover:text-bad transition-colors w-full px-3 py-2"
+          className={cn(
+            "flex items-center space-x-3 text-slate-500 hover:text-bad transition-colors w-full px-3 py-2",
+            isCollapsed && "justify-center px-0 space-x-0"
+          )}
+          title={isCollapsed ? "Keluar" : undefined}
         >
           <LogOut size={18} />
-          <span className="font-medium text-sm">Keluar</span>
+          {!isCollapsed && <span className="font-medium text-sm">Keluar</span>}
         </button>
       </div>
     </>

@@ -42,12 +42,35 @@ const adminMoreItems = [
   { name: "User Management", href: "/users", icon: UserCog },
 ];
 
-export default function BottomNav({ role }: { role?: string }) {
+export default function BottomNav({ role, user }: { role?: string; user?: any }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const items = role === "ADMIN" ? [...moreItems, ...adminMoreItems] : moreItems;
-  const isMoreActive = items.some((i) => i.href === pathname);
+  let allowedMobileItems = mobileItems;
+  let allowedMoreItems = moreItems;
+
+  if (role === "TEACHER") {
+    allowedMobileItems = mobileItems.filter((i) =>
+      ["Home", "Kegiatan"].includes(i.name)
+    );
+    allowedMoreItems = moreItems.filter((i) => ["Materi"].includes(i.name));
+  } else if (role === "PENGURUS") {
+    allowedMobileItems = mobileItems.filter((i) =>
+      ["Home", "Kegiatan"].includes(i.name)
+    );
+    allowedMoreItems = moreItems.filter((i) =>
+      ["Materi", "Volunteers", "Location"].includes(i.name)
+    );
+  } else if (role === "ADMIN") {
+    allowedMoreItems = [...moreItems, ...adminMoreItems];
+  }
+
+  const items = allowedMoreItems;
+  const isMoreActive = items.some((i) =>
+    i.href === "/"
+      ? pathname === "/"
+      : pathname === i.href || pathname.startsWith(i.href + "/")
+  );
 
   return (
     <div className="md:hidden">
@@ -59,8 +82,11 @@ export default function BottomNav({ role }: { role?: string }) {
             onClick={() => setMoreOpen(false)}
           />
           <div className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl border-t border-slate-200 p-4 pb-6 shadow-2xl animate-in slide-in-from-bottom duration-200">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-slate-700">Menu Lainnya</h3>
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-800">{user?.name || "Menu Lainnya"}</h3>
+                {role && <p className="text-[11px] text-slate-400 capitalize">{role.toLowerCase()}</p>}
+              </div>
               <button
                 onClick={() => setMoreOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
@@ -71,7 +97,10 @@ export default function BottomNav({ role }: { role?: string }) {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {items.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname === item.href || pathname.startsWith(item.href + "/");
                 return (
                   <Link
                     key={item.name}
@@ -108,8 +137,11 @@ export default function BottomNav({ role }: { role?: string }) {
 
       {/* Bottom bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around items-center py-2 px-1 z-50">
-        {mobileItems.map((item) => {
-          const isActive = pathname === item.href;
+        {allowedMobileItems.map((item) => {
+          const isActive =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link
               key={item.name}
