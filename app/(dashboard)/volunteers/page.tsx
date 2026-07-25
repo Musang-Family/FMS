@@ -4,7 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import Badge from "@/components/ui/Badge";
-import { Plus, Loader2, Search, ChevronLeft, ChevronRight, Users, Trash2, CheckCircle2, XCircle } from "lucide-react";
+import Link from "next/link";
+import { Plus, Loader2, Search, ChevronLeft, ChevronRight, Users, Trash2, CheckCircle2, XCircle, Upload } from "lucide-react";
 
 interface Volunteer {
   id: string;
@@ -238,6 +239,15 @@ export default function VolunteersPage() {
               }}
             />
           </div>
+          <Link href="/volunteers/migrasi" className="shrink-0">
+            <Button
+              variant="outline"
+              className="flex gap-2 border border-slate-200 hover:bg-slate-50 transition-colors"
+            >
+              <Upload size={18} />
+              Migrasi Data
+            </Button>
+          </Link>
           <Button
             onClick={openAddModal}
             className="flex gap-2 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-shadow shrink-0"
